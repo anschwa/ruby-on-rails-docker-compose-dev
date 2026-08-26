@@ -1,0 +1,14 @@
+* Summary
+Provides a ~docker-compose.yaml~ for local development with ruby on rails.
+Includes postgres, ruby-install, chruby, and nvm for managing multiple versions of ruby and nodejs.
+
+* Usage
+** Build and create dev container
+#+begin_src text
+  podman compose --rm dev
+#+end_src
+
+** Run rails
+#+begin_src text
+  bin/rails s -b 0.0.0.0
+#+end_src

@@ -1,0 +1,41 @@
+services:
+  dev:
+    build:
+      context: .
+    working_dir: /ruby-on-rails/
+    command: bash
+    shm_size: 8G
+    env_file: .env
+    init: true
+    tty: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ulimits:
+      nproc: 65535
+      nofile:
+        soft: 20000
+        hard: 40000
+    volumes:
+      - ruby-data:/opt/rubies
+      - bundler-data:/usr/local/bundle
+      - node-data:/root/.nvm
+      - ./:/ruby-on-rails:z
+    ports:
+      - "3000:3000"
+
+  postgres:
+    image: postgres:18.6
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ruby-data:
+  node-data:
+  bundler-data:
